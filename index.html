@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,6 +93,12 @@
       letter-spacing: -0.01em;
     }
 
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -129,6 +134,50 @@
 
     .small-note {
       font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Contribution Options */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .method-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      background: #fcfcfd;
+    }
+
+    .email-chip {
+      display: inline-block;
+      margin: 0.45rem 0 0.6rem;
+      padding: 0.3rem 0.65rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .qr-img {
+      display: block;
+      width: 170px;
+      max-width: 100%;
+      height: auto;
+      margin: 0.65rem auto 0.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .qr-caption {
+      text-align: center;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -213,20 +262,45 @@
       </div>
     </header>
 
-    <!-- Laptop Goal Section -->
+    <!-- Laptop Goal & Contribution Section -->
     <section>
       <h2>Student Laptop Micro-Sponsorship</h2>
       <div class="card">
         <div class="progress-header">
-          <span>Raised: ₹0</span>
-          <span>Goal: ₹30,000 (~$350)</span>
+          <span id="raised-label">Raised: ₹0</span>
+          <span id="goal-label">Goal: ₹30,000 (~$350)</span>
         </div>
         <div class="progress-bar-bg">
-          <div class="progress-bar-fill" style="width: 2%;"></div>
+          <div id="progress-fill" class="progress-bar-fill" style="width: 2%;"></div>
         </div>
         <p class="small-note">
-          My family isn't in a financial position to buy a laptop right now, so I am reaching out to supportive tech companies for small contributions toward a basic ₹30,000 laptop for schoolwork, Java coursework, and web development. Any amount helps.
+          My family isn't in a financial position to buy a laptop right now, so I am reaching out to supportive tech companies for small contributions toward a basic ₹30,000 laptop for schoolwork, Java coursework, and web development. Any amount helps. Because I am a student, I can only receive contributions via an <strong>Amazon.in e-gift voucher</strong> or a <strong>FamPay scan</strong>.
         </p>
+
+        <div class="method-grid">
+          <div class="method-box">
+            <h3>1. Amazon.in E-Gift Voucher</h3>
+            <p class="small-note">
+              Send an Amazon.in e-gift voucher (any amount) directly to my email:
+            </p>
+            <div class="email-chip">rs7431854@gmail.com</div>
+            <p class="small-note">
+              Once redeemed toward the laptop fund, I update the progress bar and add your company to the sponsors list below.
+            </p>
+          </div>
+
+          <div class="method-box">
+            <h3>2. FamPay QR Scan</h3>
+            <p class="small-note">
+              Scan the QR code below using FamPay (or a supported scan app) if you prefer direct student transfer:
+            </p>
+            <!-- Replace src="fampay-qr.png" with your actual uploaded QR image filename in this repo -->
+            <img src="fampay-qr.png" alt="FamPay QR code for Archit Kumar" class="qr-img" />
+            <p class="qr-caption">
+              Upload <code>fampay-qr.png</code> to your repo root to display your QR here.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -280,5 +354,23 @@
       Built with plain HTML & CSS &bull; Hosted on GitHub Pages
     </footer>
   </div>
+
+  <script>
+    fetch("./progress.json?v=" + Date.now())
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        const raised = Number(data.raised_inr) || 0;
+        const goal = Number(data.goal_inr) || 30000;
+        const rawPct = Math.round((raised / goal) * 100);
+        const visualWidth = raised > 0 ? Math.min(100, Math.max(4, rawPct)) : 2;
+        document.getElementById("raised-label").textContent =
+          `Raised: ₹${raised.toLocaleString("en-IN")}`;
+        document.getElementById("goal-label").textContent =
+          `Goal: ₹${goal.toLocaleString("en-IN")} (~$350)`;
+        document.getElementById("progress-fill").style.width = `${visualWidth}%`;
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
