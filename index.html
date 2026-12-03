@@ -1,2 +1,285 @@
 # Rockstar-ops.github.io
 Anything helps thanks for visiting my page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archit Kumar — Student Portfolio & Laptop Fund</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .links {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Progress Tracker */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e4e4e7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--green);
+      width: 2%; /* Update this percentage as contributions arrive, e.g., 20% */
+      transition: width 0.4s ease;
+    }
+
+    .small-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Projects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: #f4f4f5;
+      color: #3f3f46;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Sponsors Wall */
+    .sponsor-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .sponsor-pill {
+      border: 1px dashed var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .sponsor-pill.active {
+      border-style: solid;
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Class 11 Student &bull; India</span>
+      <h1>Archit Kumar</h1>
+      <p class="subtitle">
+        16-year-old student learning web development, Java, and science. Building small web projects from my phone while saving up for my first study laptop.
+      </p>
+      <div class="links">
+        <a href="mailto:rs7431854@gmail.com">rs7431854@gmail.com</a>
+        <a href="https://github.com/Rockstar-ops" target="_blank" rel="noopener">github.com/Rockstar-ops</a>
+      </div>
+    </header>
+
+    <!-- Laptop Goal Section -->
+    <section>
+      <h2>Student Laptop Micro-Sponsorship</h2>
+      <div class="card">
+        <div class="progress-header">
+          <span>Raised: ₹0</span>
+          <span>Goal: ₹30,000 (~$350)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" style="width: 2%;"></div>
+        </div>
+        <p class="small-note">
+          My family isn't in a financial position to buy a laptop right now, so I am reaching out to supportive tech companies for small contributions toward a basic ₹30,000 laptop for schoolwork, Java coursework, and web development. Any amount helps.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section>
+      <h2>What I'm Building & Studying</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="project-title">Interactive Web Pages & Letters</div>
+          <p class="project-desc">
+            Designing and coding responsive HTML, CSS, and JavaScript web pages directly on Android and deploying them via GitHub Pages.
+          </p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="project-title">School Java & Science Coursework</div>
+          <p class="project-desc">
+            Practicing object-oriented programming in Java alongside Class 11 Physics, Chemistry, and Biology studies.
+          </p>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">ISC Class 11</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founding Supporters Wall -->
+    <section>
+      <h2>Founding Micro-Sponsors</h2>
+      <div class="card">
+        <p class="small-note" style="margin-bottom: 0.9rem;">
+          Every company or individual who contributes toward the laptop gets permanently credited here and in my GitHub repositories:
+        </p>
+        <div class="sponsor-list">
+          <!-- Uncomment and edit the line below as sponsors contribute -->
+          <!-- <a href="https://example.com" target="_blank" rel="noopener" class="sponsor-pill active">Company Name</a> -->
+          <span class="sponsor-pill">Spot #1 Open — Your Company</span>
+          <span class="sponsor-pill">Spot #2 Open</span>
+          <span class="sponsor-pill">Spot #3 Open</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built with plain HTML & CSS &bull; Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
